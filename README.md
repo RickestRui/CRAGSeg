@@ -28,21 +28,33 @@ The split contains 566 training, 131 validation, and 205 test pairs. The exclusi
 
 ## Training and evaluation
 
-Check the dataset, train from scratch with one seed, and test the checkpoint selected by validation mIoU.
+Check the fixed dataset split and start a new three-seed experiment:
 
 ```bash
 python main.py audit --data-dir data
-python main.py train --data-dir data --seeds 200 --device cuda
-python main.py test --data-dir data --seeds 200 --device cuda
-```
-
-Run the five reference seeds (200 through 204) with the settings in `config/default.json`.
-
-```bash
 python main.py all --data-dir data --device cuda
 ```
 
-The default input size is 256 × 256 and the effective batch size is 8. Training uses AdamW with an initial warmup and a cosine learning-rate schedule. The best checkpoint is selected independently for each seed using validation mIoU. Use `--resume` with the original training configuration to continue an interrupted run.
+Each new default `all` or `train` invocation draws three distinct seeds before training and saves them in `runs/batch_<id>/seeds.json`. The program prints the exact batch path. Each seed trains independently on the same data split. Its checkpoint is selected by validation mIoU and evaluated on the held-out test set. A fresh draw can yield different scores.
+
+The `all` command writes each seed's metrics to `seed_<seed>/test/summary.csv` within the batch and their equally weighted arithmetic means to `test_mean.csv`. The validation results follow the same convention. A metric undefined for any of the three seeds is left blank in the mean. The summary averages the three per-seed dataset metrics in their original units.
+
+To repeat testing or resume the same batch, substitute the printed path for `runs/batch_<id>`:
+
+```bash
+python main.py test --data-dir data --device cuda --output-dir "runs/batch_<id>"
+python main.py all --resume --data-dir data --device cuda --output-dir "runs/batch_<id>"
+```
+
+To replay known seeds, pass them with `--seeds` and choose a separate output directory. For example, the following uses illustrative values:
+
+```bash
+python main.py all --data-dir data --device cuda --seeds 11 22 33 --output-dir runs/fixed_example
+```
+
+For comparison with a particular experiment, use its recorded seeds and configuration. Individual seeds can also be evaluated with `--seeds`. For checkpoints trained before randomized batches were introduced, use the original training configuration with `--config` when resuming.
+
+The default input size is 256 × 256 and the effective batch size is 8. Training uses AdamW with an initial warmup and a cosine learning-rate schedule.
 
 ## Data attribution
 

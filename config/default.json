@@ -1,12 +1,6 @@
 {
   "split_dir": "lists/egr_fs_grouped_20261113",
-  "seeds": [
-    200,
-    201,
-    202,
-    203,
-    204
-  ],
+  "num_seeds": 3,
   "image_size": 256,
   "epochs": 500,
   "min_epochs": 100,
