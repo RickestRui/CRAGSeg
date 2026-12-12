@@ -56,6 +56,13 @@ For comparison with a particular experiment, use its recorded seeds and configur
 
 The default input size is 256 × 256 and the effective batch size is 8. Training uses AdamW with an initial warmup and a cosine learning-rate schedule.
 
-## Data attribution
+## Data attribution and licenses
 
-The visible and infrared frames come from the FLAME 2 dataset by Hopkins et al. The segmentation masks come from RoboFireFuseNet by Fotiou, Mygdalis, and Pitas. The data archive includes the attribution and reuse terms. [FLAME 2 dataset](https://doi.org/10.21227/swyw-6j78) · [RoboFireFuseNet paper](https://doi.org/10.1016/j.patrec.2026.04.024) · [Upstream license notice](licenses/RoboFireFuseNet-MIT.txt)
+The third-party data used with CRAGSeg retain their original licenses:
+
+- **FLAME 2 RGB and infrared images:** Hopkins et al., IEEE DataPort, 2022; [dataset DOI](https://doi.org/10.21227/swyw-6j78). Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the [complete license text](licenses/CC-BY-4.0.txt) is included in this repository.
+- **Segmentation masks:** the RoboFireFuseNet annotation release by Fotiou, Mygdalis, and Pitas; [paper](https://doi.org/10.1016/j.patrec.2026.04.024) and [source repository](https://github.com/dimfot3/RoboFireFuseNet). The masks are covered by the [MIT License and upstream data notices](licenses/RoboFireFuseNet-MIT.txt), including `Copyright (c) 2026 Fotiou Dimitrios`.
+
+See [Data licenses and attribution](DATA_LICENSES.md) for the original sources, license scope, processing details, and a pinned upstream license revision. The linked data archive also includes its own `DATA_SOURCES.md` attribution record. Keep the relevant notices with redistributed data and identify any modifications.
+
+These licenses cover the third-party images and masks; they do not assign a license to the original CRAGSeg implementation.
